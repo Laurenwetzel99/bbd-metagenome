@@ -1,13 +1,13 @@
 ---
 title: "The Metagenome of Black Band Disease"
-author: "Your Name"
+author: "Lauren Wetzel"
 date: "`r Sys.Date()`"
 output:
   html_document:
     toc: true
     toc_float: true
 ---
-
+ 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 # Bash chunks are a record of commands you ran in the Terminal. Knitting shows
@@ -28,6 +28,46 @@ fix any errors there.
 
 If you add a step file, add a heading and a child chunk for it below.
 -->
+
+##Background
+
+Black band disease (BBD) is a destructive coral disease caused by a complex community of microorganisms. It appears as a dark, band of microbial mat that moves across the coral surface, killing the living tissue and leaving the underlying skeleton exposed. The microbial community includes cyanobacteria, sulfate-reducing bacteria, and other microorganisms that interact within the mat (Sato et al., 2016, 2017). These microorganisms contribute to different metabolic processes, including photosynthesis and sulfur cycling. Their interactions can create conditions that damage coral tissue and contribute to disease progression (Glas et al., 2012; Wada et al., 2023). Understanding the microbial community and its metabolic functions is therefore important for investigating how black band disease develops and affects coral health.
+
+## References
+
+Glas, M. S., Sato, Y., Ulstrup, K. E., & Bourne, D. G. (2012). Biogeochemical conditions determine virulence of black band disease in corals. *The ISME Journal, 6*(8), 1526–1534. https://doi.org/10.1038/ismej.2012.2
+
+Sato, Y., Civiello, M., Bell, S. C., Willis, B. L., & Bourne, D. G. (2016). Integrated approach to understanding the onset and pathogenesis of black band disease in corals. *Environmental Microbiology, 18*(3), 752–765. https://doi.org/10.1111/1462-2920.13122
+
+Sato, Y., Ling, E. Y. S., Turaev, D., Laffy, P., Weynberg, K. D., Rattei, T., Willis, B. L., & Bourne, D. G. (2017). Unraveling the microbial processes of black band disease in corals through integrated genomics. *Scientific Reports, 7*, Article 40455. https://doi.org/10.1038/srep40455
+
+Wada, N., Iguchi, A., Urabe, Y., Yoshioka, Y., Abe, N., Takase, K., Hayashi, S., Kawanabe, S., Sato, Y., Tang, S.-L., & Mano, N. (2023). Microbial mat compositions and localization patterns explain the virulence of black band disease in corals. *npj Biofilms and Microbiomes, 9*, Article 15. https://doi.org/10.1038/s41522-023-00381-9 
+
+
+##Results 
+ 
+
+The Flye assembly produced 7,980 contigs, with a total length of 66.57 Mb and an N50 of 12,994 bp. MetaBAT 2 generated 70 genome bins.
+
+CheckM identified 13 bins with greater than 15% completeness. The most complete bin was metabat.44, with 97.56% completeness and 0.67% contamination. The separately assessed contig_119 had 97.62% completeness and 1.64% contamination.
+
+GTDB-Tk classified metabat.44 as *Roseofilum reptotaenium_A*, within the phylum Cyanobacteria, with an ANI of 96.65%.
+
+Prokka annotated 5,563 features in metabat.44, including 5,505 coding sequences. The annotations included photosynthesis-related genes (psaA and psaB) and cysH, associated with sulfur metabolism.
+
+MinPath identified the photosynthesis light reactions pathway (PWY-101) in metabat.44, with all four associated gene families detected. Sulfur-related pathways were also retained. In metabat.5, 52 pathways were retained, including sulfur volatiles biosynthesis. Neither bin contained the tetrathionate reduction pathway (PWY-5360).
+
+##Discussion 
+
+The identification of *Roseofilum reptotaenium_A* in metabat.44 was consistent with the expected role of cyanobacteria in black band disease. The photosynthesis-related genes and retention of the photosynthesis light reactions pathway (PWY-101) indicate that this bin has the genetic potential for photosynthesis.
+
+The results also identified genes and inferred pathways associated with sulfur metabolism, including sulfur volatiles biosynthesis in metabat.5. These findings highlight the potential for different members of the microbial community to contribute to photosynthesis and sulfur metabolism.
+
+However, pathway predictions indicate potential metabolic capabilities rather than confirming that these processes were active. The relatively low completeness of most genome bins may also have limited the detection of some genes and pathways. Further analysis of more complete bins would provide a clearer understanding of the microbial community and its metabolic functions.
+
+##Processing Log 
+
+The analysis followed a series of bioinformatics steps to investigate the microbial community associated with black band disease. Nanopore reads were assembled using Flye, and contigs were grouped into genome bins using MetaBAT 2. CheckM was used to assess bin quality, followed by GTDB-Tk for taxonomic classification. Prokka was used for gene annotation, and MinPath was used to infer metabolic pathways. The workflow and results were documented using R Markdown and GitHub.
 
 # Assembly
 
