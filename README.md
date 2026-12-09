@@ -1,19 +1,12 @@
 # The Metagenome of Black Band Disease
 
-<!--
-This README is the front page of your repository on GitHub. Replace this
-template text with your own introduction. A few sentences is enough: what
-the data are, what you did with them and what you found.
--->
+This repository documents the assembly, binning and functional analysis of a nanopore metagenome from black band disease (BBD) on the coral *Acropora hyacinthus*. The analysis was completed for Workshop 4 of the MB5370 Marine Genomics module at James Cook University.
 
-Assembly, binning and functional analysis of a nanopore metagenome from black band disease (BBD) on the coral *Acropora hyacinthus*, done for [Workshop 4](https://mb5370.bioinformatics.guide/workshop4.html) of the MB5370 Marine Genomics module.
+The workflow used Flye for metagenome assembly, MetaBAT 2 for binning, CheckM for bin quality assessment, GTDB-Tk for taxonomic classification, Prokka for gene annotation and MinPath for metabolic pathway inference. The assembly contained 7,980 contigs, with a total length of 66.57 Mb and an N50 of 12,994 bp. MetaBAT 2 generated 70 bins. The most complete bin, metabat.44, had 97.56% completeness and was classified as *Roseofilum reptotaenium_A* (Cyanobacteria). Its functional annotation identified photosynthesis-related genes, and MinPath identified the photosynthesis light reactions pathway and several sulfur-related pathways.
 
 ## Analysis
 
-<!--
-Each link opens the knitted version of one RMarkdown file. Knit each .Rmd,
-then add both the .md file and its _files folder (if there is one) to git.
--->
+The following links provide the knitted results for each stage of the analysis.
 
 1. [Assembly](01_assembly.md)
 2. [Binning](02_binning.md)
@@ -35,21 +28,4 @@ Each step has a numbered RMarkdown file at the top of the repository and a folde
 | Gene annotation | `05_gene_annotation.Rmd` | `prokka/` | Prokka |
 | Metabolic pathways | `06_metabolic_pathways.Rmd` | `minpath/` | MinPath |
 
-`index.Rmd` joins all six steps into one web page. Knit it to make `index.html`.
-
-<!--
-Notes on working in this repository (you can delete this once you've read it):
-
-- Every folder the analysis needs is already here, so you won't need mkdir.
-  If a command complains that a folder doesn't exist, run pwd to check where
-  you are.
-- Run commands in the Terminal, then copy them into a bash chunk in the
-  matching .Rmd. Knitting shows bash chunks but doesn't run them again, so
-  long jobs and sbatch submissions won't be repeated.
-- R chunks run from the top of the repository, so give paths like
-  checkm/checkm_results_bbd.txt.
-- Git ignores everything inside the analysis folders except shell scripts
-  and small summary tables (.txt and .tsv files) saved directly in the
-  folder. Reads, assemblies and bins are far too big for git. Never use
-  git add -f to get around this.
--->
+`index.Rmd` combines all six analysis steps into one web page. Knitting this file produces `index.html`, which contains the complete analysis.
